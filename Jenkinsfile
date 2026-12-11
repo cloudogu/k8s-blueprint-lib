@@ -14,7 +14,7 @@ changelog = new Changelog(this)
 repositoryOwner = "cloudogu"
 repositoryName = "k8s-blueprint-lib"
 project = "github.com/${repositoryOwner}/${repositoryName}"
-goVersion = "1.25.3"
+goVersion = "1.27.5"
 
 // Configuration of branches
 productionReleaseBranch = "main"

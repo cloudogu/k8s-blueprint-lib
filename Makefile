@@ -4,7 +4,7 @@ ARTIFACT_ID=k8s-blueprint-operator-crd
 APPEND_CRD_SUFFIX=false
 VERSION=3.2.0
 
-GOTAG?=1.25.3
+GOTAG?=1.27.5
 MAKEFILES_VERSION=10.4.0
 
 GO_BUILD_FLAGS?=-mod=vendor -a ./...
