@@ -20,6 +20,8 @@ type DoguDiffState struct {
 	// +required
 	Absent bool `json:"absent"`
 	// +optional
+	DoguApiVersion *DoguApiVersion `json:"doguApiVersion,omitempty"`
+	// +optional
 	ResourceConfig *ResourceConfig `json:"resourceConfig,omitempty"`
 	// +optional
 	ReverseProxyConfig *ReverseProxyConfig `json:"reverseProxyConfig,omitempty"`
@@ -48,4 +50,6 @@ const (
 	DoguActionUpdateResourceMinVolumeSize DoguAction = "update resource minimum volume size"
 	// DoguActionUpdateAdditionalMounts means the additional mounts should be updated for the dogu
 	DoguActionUpdateAdditionalMounts DoguAction = "update additional mounts"
+	// DoguActionUpdateDoguValues means the values or mapped values of a v3 dogu need to be updated
+	DoguActionUpdateDoguValues DoguAction = "update dogu values"
 )

@@ -3,6 +3,18 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+
+	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+)
+
+// DoguApiVersion defines whether a dogu is a v2 dogu or a helm-chart based v3 dogu.
+type DoguApiVersion string
+
+const (
+	// DoguApiVersionV2 marks a v2 dogu, configured via dogu config and platform config.
+	DoguApiVersionV2 DoguApiVersion = "v2"
+	// DoguApiVersionV3 marks a helm-chart based v3 dogu, configured via values and mapped values.
+	DoguApiVersionV3 DoguApiVersion = "v3"
 )
 
 // MaskDogu is used to override dogu versions and the Absent state.
@@ -38,6 +50,19 @@ type Dogu struct {
 	// PlatformConfig defines infrastructure configuration around the dogu, such as reverse proxy config, volume size etc.
 	// +optional
 	PlatformConfig *PlatformConfig `json:"platformConfig,omitempty"`
+	// DoguApiVersion defines whether the dogu is a classic v2 dogu or a helm-chart based v3 dogu. Defaults to v2.
+	// +kubebuilder:validation:Enum=v2;v3
+	// +kubebuilder:default=v2
+	// +optional
+	DoguApiVersion *DoguApiVersion `json:"doguApiVersion,omitempty"`
+	// Values are free chart values. Only allowed for v3 dogus.
+	// +kubebuilder:pruning:PreserveUnknownFields
+	// +kubebuilder:validation:Schemaless
+	// +optional
+	Values *apiextensionsv1.JSON `json:"values,omitempty"`
+	// MappedValues are meta values from dogu-values-metadata.yaml. Only allowed for v3 dogus.
+	// +optional
+	MappedValues map[string]string `json:"mappedValues,omitempty"`
 }
 
 func (in *Dogu) DeepCopy() *Dogu {

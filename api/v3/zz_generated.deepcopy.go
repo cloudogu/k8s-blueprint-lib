@@ -314,7 +314,7 @@ func (in *CombinedDoguConfigDiff) DeepCopyInto(out *CombinedDoguConfigDiff) {
 	}
 	if in.SensitiveDoguConfigDiff != nil {
 		in, out := &in.SensitiveDoguConfigDiff, &out.SensitiveDoguConfigDiff
-		*out = make(DoguConfigDiff, len(*in))
+		*out = make(SensitiveDoguConfigDiff, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -538,6 +538,11 @@ func (in *DoguDiffState) DeepCopyInto(out *DoguDiffState) {
 	if in.Version != nil {
 		in, out := &in.Version, &out.Version
 		*out = new(string)
+		**out = **in
+	}
+	if in.DoguApiVersion != nil {
+		in, out := &in.DoguApiVersion, &out.DoguApiVersion
+		*out = new(DoguApiVersion)
 		**out = **in
 	}
 	if in.ResourceConfig != nil {

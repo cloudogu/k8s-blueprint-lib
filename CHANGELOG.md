@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- [#23] Fields `doguApiVersion`, `values` and `mappedValues` for dogus to support v3 dogus
+- [#23] Dogu diff action `update dogu values` and `doguApiVersion` in the dogu diff state
+
+### Changed
+- [#23] Update Go to 1.27.5 and update dependencies
 
 ## [v3.2.0] - 2026-01-05
 ### Added
