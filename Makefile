@@ -2,7 +2,7 @@
 PROJECT_NAME=k8s-blueprint-lib
 ARTIFACT_ID=k8s-blueprint-operator-crd
 APPEND_CRD_SUFFIX=false
-VERSION=3.2.0
+VERSION=3.3.0
 
 GOTAG?=1.27.5
 MAKEFILES_VERSION=11.4.0
