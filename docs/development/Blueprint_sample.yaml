@@ -1,4 +1,4 @@
-apiVersion: k8s.cloudogu.com/v2
+apiVersion: k8s.cloudogu.com/v3
 kind: Blueprint
 metadata:
   labels:
@@ -28,7 +28,17 @@ spec:
     dogus:
       - name: "official/mysql"
         version: "8.4.6-1"
+      - name: "official/redmine"
+        doguApiVersion: v3
+        version: "1.2.3"
+        values:
+          resources:
+            limits:
+              memory: "512Mi"
+        mappedValues:
+          logLevel: "debug"
   blueprintMask:
-    dogus:
-      - absent: true
-        name: "official/mysql"
+    manifest:
+      dogus:
+        - absent: true
+          name: "official/mysql"

@@ -46,11 +46,52 @@ Ein Dogu kann folgende Felder beinhalten:
 
 * Bei `absent=true` optional. Sonst is die Version ein Pflichtfeld.
 * Datentyp: string
-* Inhalt: Gibt die Version des Dogus an.
+* Inhalt: Gibt die Version des Dogus an. Bei v2-Dogus ist das die Dogu-Version, bei v3-Dogus die Chart-Version im Semver-Format.
 * Beispiel: `version: "12.15-2"`
 
+#### DoguApiVersion
+
+* Optional
+* Datentyp: Enum <v2; v3>
+* Inhalt: Gibt an, ob das Dogu ein v2-Dogu oder ein Helm-Chart-basiertes v3-Dogu ist. Standardwert ist `v2`.
+  v2-Dogus werden über `platformConfig` und `config.dogus` konfiguriert, v3-Dogus über `values` und `mappedValues`.
+* Beispiel: `doguApiVersion: v3`
+
+#### Values
+
+* Optional, nur für v3-Dogus erlaubt
+* Datentyp: object
+* Inhalt: Überschreibt Werte des Helm-Charts des Dogus. Die Struktur gibt das Chart vor.
+* Beispiel:
+```
+dogus:
+  - name: "official/redmine"
+    doguApiVersion: v3
+    version: "1.2.3"
+    values:
+      resources:
+        limits:
+          memory: "512Mi"
+```
+
+#### MappedValues
+
+* Optional, nur für v3-Dogus erlaubt
+* Datentyp: map[string]string
+* Inhalt: Setzt Meta-Werte, die das Dogu auf Werte seines Helm-Charts abbildet, z.B. ein Log-Level für alle Container.
+* Beispiel:
+```
+dogus:
+  - name: "official/redmine"
+    doguApiVersion: v3
+    version: "1.2.3"
+    mappedValues:
+      logLevel: "debug"
+```
 
 #### PlatformConfig
+
+* Nur für v2-Dogus erlaubt
 
 Das Feld `platformConfig` bietet die Möglichkeit für die Ausführungsplattform (z.B. Kubernetes) spezifische Konfigurationen zu übergeben.
 Mit dieser Konfiguration können Ressourcen und Reverse-Proxy-Konfigurationen definiert werden.
@@ -202,7 +243,7 @@ config:
 
 * Optional
 * Datentyp: map[string]Array<configEntry>
-* Inhalt: Setzt Konfigurationen für Dogus.
+* Inhalt: Setzt Konfigurationen für Dogus. Nur für v2-Dogus erlaubt.
 * Beispiel:
 ```
 config:
