@@ -33,6 +33,7 @@ type MaskDogu struct {
 }
 
 // +kubebuilder:validation:XValidation:message="dogu version must not be empty",rule="(!has(self.absent) || !self.absent) ? has(self.version) : true"
+// +kubebuilder:validation:XValidation:message="platformConfig is only allowed for v2 dogus, values and mappedValues only for v3 dogus",rule="has(self.doguApiVersion) && self.doguApiVersion == 'v3' ? !has(self.platformConfig) : !has(self.values) && !has(self.mappedValues)"
 
 // Dogu defines a Dogu, its version, and the installation state in which it is supposed to be after a blueprint
 // was applied.
@@ -57,7 +58,7 @@ type Dogu struct {
 	DoguApiVersion *DoguApiVersion `json:"doguApiVersion,omitempty"`
 	// Values are free chart values. Only allowed for v3 dogus.
 	// +kubebuilder:pruning:PreserveUnknownFields
-	// +kubebuilder:validation:Schemaless
+	// +kubebuilder:validation:Type=object
 	// +optional
 	Values *apiextensionsv1.JSON `json:"values,omitempty"`
 	// MappedValues are meta values from dogu-values-metadata.yaml. Only allowed for v3 dogus.

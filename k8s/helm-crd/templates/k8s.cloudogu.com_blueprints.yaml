@@ -304,6 +304,7 @@ spec:
                             type: object
                           values:
                             description: Values are free chart values. Only allowed for v3 dogus.
+                            type: object
                             x-kubernetes-preserve-unknown-fields: true
                           version:
                             description: |-
@@ -316,6 +317,8 @@ spec:
                         x-kubernetes-validations:
                           - message: dogu version must not be empty
                             rule: '(!has(self.absent) || !self.absent) ? has(self.version) : true'
+                          - message: platformConfig is only allowed for v2 dogus, values and mappedValues only for v3 dogus
+                            rule: 'has(self.doguApiVersion) && self.doguApiVersion == ''v3'' ? !has(self.platformConfig) : !has(self.values) && !has(self.mappedValues)'
                       type: array
                   type: object
                 blueprintMask:
@@ -656,6 +659,7 @@ spec:
                             type: object
                           values:
                             description: Values are free chart values. Only allowed for v3 dogus.
+                            type: object
                             x-kubernetes-preserve-unknown-fields: true
                           version:
                             description: |-
@@ -668,6 +672,8 @@ spec:
                         x-kubernetes-validations:
                           - message: dogu version must not be empty
                             rule: '(!has(self.absent) || !self.absent) ? has(self.version) : true'
+                          - message: platformConfig is only allowed for v2 dogus, values and mappedValues only for v3 dogus
+                            rule: 'has(self.doguApiVersion) && self.doguApiVersion == ''v3'' ? !has(self.platformConfig) : !has(self.values) && !has(self.mappedValues)'
                       type: array
                   type: object
                 stateDiff:
